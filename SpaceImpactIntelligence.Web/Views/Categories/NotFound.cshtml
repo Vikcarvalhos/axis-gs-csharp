@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Category Not Found";
+    var notFoundMessage = ViewData["NotFoundMessage"] as string ?? "The requested category was not found.";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6 text-center">
+        <h1 class="h3 mb-3">Not Found</h1>
+        <div class="alert alert-warning" role="alert">@notFoundMessage</div>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to Categories</a>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+@model SpaceImpactIntelligence.Web.Models.Api.TechnologyDto
+@{
+    ViewData["Title"] = "Delete Technology";
+    var categoryName = ViewBag.CategoryName as string;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <h1 class="h3 mb-0">Delete Technology</h1>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 col-xl-6">
+        <div class="alert alert-warning" role="alert">
+            Are you sure you want to delete this technology? This action cannot be undone.
+        </div>
+
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">Name</dt>
+                    <dd class="col-sm-9">@Model.Name</dd>
+
+                    <dt class="col-sm-3">Category</dt>
+                    <dd class="col-sm-9">@(categoryName ?? $"#{Model.CategoryId}")</dd>
+
+                    <dt class="col-sm-3">Space Mission</dt>
+                    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.SpaceMission) ? "—" : Model.SpaceMission)</dd>
+
+                    <dt class="col-sm-3">Creation Year</dt>
+                    <dd class="col-sm-9">@Model.CreationYear</dd>
+                </dl>
+            </div>
+        </div>
+
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+            @Html.AntiForgeryToken()
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Delete</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

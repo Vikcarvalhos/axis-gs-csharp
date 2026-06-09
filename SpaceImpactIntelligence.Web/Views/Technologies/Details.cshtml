@@ -1,0 +1,39 @@
+@model SpaceImpactIntelligence.Web.Models.Api.TechnologyDto
+@{
+    ViewData["Title"] = "Technology Details";
+    var isAdministrator = User.IsInRole("Administrator");
+    var categoryName = ViewBag.CategoryName as string;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <h1 class="h3 mb-0">@Model.Name</h1>
+    <div class="btn-group" role="group">
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+        @if (isAdministrator)
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Delete</a>
+        }
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Name</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+
+            <dt class="col-sm-3">Category</dt>
+            <dd class="col-sm-9">@(categoryName ?? $"#{Model.CategoryId}")</dd>
+
+            <dt class="col-sm-3">Space Mission</dt>
+            <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.SpaceMission) ? "—" : Model.SpaceMission)</dd>
+
+            <dt class="col-sm-3">Creation Year</dt>
+            <dd class="col-sm-9">@Model.CreationYear</dd>
+
+            <dt class="col-sm-3">Description</dt>
+            <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Description) ? "—" : Model.Description)</dd>
+        </dl>
+    </div>
+</div>
