@@ -1,0 +1,97 @@
+﻿@{
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var isAdministrator = User.IsInRole("Administrator");
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Space Impact Intelligence</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SpaceImpactIntelligence.Web.styles.css" asp-append-version="true" />
+</head>
+<body>
+@if (isAuthenticated)
+{
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top sii-navbar">
+            <div class="container-fluid">
+                <button class="navbar-toggler me-2 d-lg-none" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#siiSidebar" aria-controls="siiSidebar" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Space Impact Intelligence</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#siiTopNav" aria-controls="siiTopNav"
+                        aria-expanded="false" aria-label="Toggle top navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="siiTopNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Technologies" asp-action="Index">Technologies</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Categories" asp-action="Index">Categories</a>
+                        </li>
+                        @if (isAdministrator)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Users" asp-action="Index">Users</a>
+                            </li>
+                        }
+                    </ul>
+                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-flex">
+                        <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="offcanvas-lg offcanvas-start sii-sidebar bg-light border-end" tabindex="-1" id="siiSidebar"
+         aria-labelledby="siiSidebarLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="siiSidebarLabel">Navigation</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#siiSidebar"
+                    aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body p-0">
+            <nav class="nav flex-column w-100">
+                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Dashboard</a>
+                <a class="nav-link" asp-area="" asp-controller="Technologies" asp-action="Index">Technologies</a>
+                <a class="nav-link" asp-area="" asp-controller="Categories" asp-action="Index">Categories</a>
+                @if (isAdministrator)
+                {
+                    <a class="nav-link" asp-area="" asp-controller="Users" asp-action="Index">Users</a>
+                }
+            </nav>
+        </div>
+    </div>
+
+    <main role="main" class="sii-content">
+        <div class="container-fluid py-4">
+            @RenderBody()
+        </div>
+    </main>
+}
+else
+{
+    <main role="main">
+        <div class="container py-4">
+            @RenderBody()
+        </div>
+    </main>
+}
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
