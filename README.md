@@ -288,8 +288,8 @@ Cada gráfico e o painel de análise de impacto degradam de forma elegante: uma 
 
 ## 11. Integrantes
 
-| Nome | RM | GitHub |
-| --- | --- | --- |
+| Nome | RM |
+| --- | --- |
 | Diana Letícia de Souza Inocêncio | RM553562 |
 | João Viktor Carvalho de Souza | RM552613 |
 | Victor Augusto Pereira dos Santos | RM553518 |
